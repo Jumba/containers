@@ -140,6 +140,13 @@ jobs:
           echo "minor_tag=$minor_tag" >> "$GITHUB_OUTPUT"
           echo "image_base=${{ env.REGISTRY }}/${{ steps.owner.outputs.owner_lc }}/bitnami/${{ matrix.name }}" >> "$GITHUB_OUTPUT"
 
+      - id: ctx
+        name: Compute build context dir
+        shell: bash
+        run: |
+          dir=$(dirname "${{ matrix.path }}")
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+
       - id: downloads-url
         name: Compute downloads URL
         shell: bash
@@ -157,8 +164,8 @@ jobs:
         env:
           SECRET_DOWNLOADS_URL: ${{ steps.downloads-url.outputs.url }}
         with:
-          context: .
-          file: ${{ matrix.path }}
+          context: ${{ steps.ctx.outputs.dir }}
+          file: Dockerfile
           platforms: linux/amd64,linux/arm64
           pull: true
           push: true
