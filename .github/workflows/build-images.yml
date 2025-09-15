@@ -8,10 +8,10 @@ on:
         required: false
         type: string
   push:
-    branches: [main]
+    branches: [ main ]
     paths:
-      - "bitnami/**"
-      - ".github/workflows/build-images.yml"
+      - 'bitnami/**'
+      - '.github/workflows/build-images.yml'
   release:
     types: [published, edited]
 
@@ -100,6 +100,13 @@ jobs:
         with:
           fetch-depth: 1
 
+      - id: owner
+        name: Lowercase owner
+        shell: bash
+        run: |
+          owner_lc=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "owner_lc=${owner_lc}" >> "$GITHUB_OUTPUT"
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
 
@@ -131,7 +138,7 @@ jobs:
           # Derive minor tag (x.y or major directory value)
           minor_tag='${{ matrix.major }}'
           echo "minor_tag=$minor_tag" >> "$GITHUB_OUTPUT"
-          echo "image_base=${{ env.REGISTRY }}/jumba/bitnami/${{ matrix.name }}" >> "$GITHUB_OUTPUT"
+          echo "image_base=${{ env.REGISTRY }}/${{ steps.owner.outputs.owner_lc }}/bitnami/${{ matrix.name }}" >> "$GITHUB_OUTPUT"
 
       - id: downloads-url
         name: Compute downloads URL
@@ -166,3 +173,4 @@ jobs:
           build-args: |
             DOWNLOADS_URL=${{ steps.downloads-url.outputs.url }}
             TARGETARCH=
+            BASE_IMAGE=ghcr.io/${{ steps.owner.outputs.owner_lc }}/devops/minideb:bookworm

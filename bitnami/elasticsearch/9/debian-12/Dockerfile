@@ -1,7 +1,8 @@
 # Copyright Broadcom, Inc. All Rights Reserved.
 # SPDX-License-Identifier: APACHE-2.0
 
-FROM registry.shilohbv.com/devops/minideb:bookworm
+ARG BASE_IMAGE=ghcr.io/jumba/devops/minideb:bookworm
+FROM ${BASE_IMAGE}
 
 ARG DOWNLOADS_URL="downloads.bitnami.com/files/stacksmith"
 ARG ELASTICSEARCH_PLUGINS
