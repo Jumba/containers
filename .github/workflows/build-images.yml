@@ -8,10 +8,10 @@ on:
         required: false
         type: string
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - 'bitnami/**'
-      - '.github/workflows/build-images.yml'
+      - "bitnami/**"
+      - ".github/workflows/build-images.yml"
   release:
     types: [published, edited]
 
@@ -131,7 +131,7 @@ jobs:
           # Derive minor tag (x.y or major directory value)
           minor_tag='${{ matrix.major }}'
           echo "minor_tag=$minor_tag" >> "$GITHUB_OUTPUT"
-          echo "image_base=${{ env.REGISTRY }}/${{ github.repository_owner }}/bitnami/${{ matrix.name }}" >> "$GITHUB_OUTPUT"
+          echo "image_base=${{ env.REGISTRY }}/jumba/bitnami/${{ matrix.name }}" >> "$GITHUB_OUTPUT"
 
       - id: downloads-url
         name: Compute downloads URL
