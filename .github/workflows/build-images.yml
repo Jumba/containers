@@ -179,5 +179,4 @@ jobs:
             id=downloads_url,env=SECRET_DOWNLOADS_URL
           build-args: |
             DOWNLOADS_URL=${{ steps.downloads-url.outputs.url }}
-            TARGETARCH=
             BASE_IMAGE=ghcr.io/${{ steps.owner.outputs.owner_lc }}/devops/minideb:bookworm
