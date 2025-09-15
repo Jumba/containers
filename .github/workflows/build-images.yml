@@ -165,7 +165,7 @@ jobs:
           SECRET_DOWNLOADS_URL: ${{ steps.downloads-url.outputs.url }}
         with:
           context: ${{ steps.ctx.outputs.dir }}
-          file: Dockerfile
+          file: ${{ matrix.path }}
           platforms: linux/amd64,linux/arm64
           pull: true
           push: true
