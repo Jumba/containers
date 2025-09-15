@@ -159,6 +159,22 @@ jobs:
             echo "url=" >> "$GITHUB_OUTPUT" # empty -> fallback to upstream in Dockerfile
           fi
 
+      - id: build-args
+        name: Prepare build args
+        shell: bash
+        run: |
+          # Always include BASE_IMAGE; include DOWNLOADS_URL only when non-empty
+          args=("BASE_IMAGE=ghcr.io/${{ steps.owner.outputs.owner_lc }}/devops/minideb:bookworm")
+          if [[ -n "${{ steps.downloads-url.outputs.url }}" ]]; then
+            args=("DOWNLOADS_URL=${{ steps.downloads-url.outputs.url }}" "${args[@]}")
+          fi
+          # Emit as newline-separated list for buildx
+          {
+            echo 'list<<EOF'
+            printf '%s\n' "${args[@]}"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
       - name: Build and push (amd64+arm64)
         uses: docker/build-push-action@v6
         env:
@@ -177,6 +193,4 @@ jobs:
             ${{ steps.meta.outputs.image_base }}:${{ steps.meta.outputs.minor_tag }}-${{ matrix.os }}
           secrets: |
             id=downloads_url,env=SECRET_DOWNLOADS_URL
-          build-args: |
-            DOWNLOADS_URL=${{ steps.downloads-url.outputs.url }}
-            BASE_IMAGE=ghcr.io/${{ steps.owner.outputs.owner_lc }}/devops/minideb:bookworm
+          build-args: ${{ steps.build-args.outputs.list }}
